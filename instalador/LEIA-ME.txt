@@ -1,0 +1,23 @@
+TURMA DO BLOX - mod para Among Us (PC)
+=====================================
+
+COMO INSTALAR
+1. Feche o Among Us.
+2. Extraia este .zip inteiro numa pasta (botao direito > Extrair tudo).
+3. De dois cliques em "Instalar Turma do BLOX.bat".
+   - Ele acha o Among Us sozinho (PC Game Pass/app Xbox, Steam ou Epic).
+   - Se nao achar, ele pede para voce escolher a pasta onde fica o "Among Us.exe".
+   - Se o Windows avisar "O Windows protegeu o computador", clique em "Mais informacoes" > "Executar assim mesmo".
+4. Abra o Among Us. A PRIMEIRA vez demora alguns minutos: espere, e normal.
+
+COMO JOGAR COM OS AMIGOS
+- Todo mundo da sala precisa ter o mod instalado (mesma versao).
+- Com o mod ativado so da para jogar em partidas PRIVADAS por codigo.
+- Um cria a sala e passa o codigo; os outros entram com o codigo.
+
+LIGAR / DESLIGAR
+- Abra o atalho "Turma do BLOX" na Area de Trabalho (o do logo) e clique em Ativar ou Desativar.
+  (Feche o Among Us antes.) Desativado = Among Us normal, com partidas publicas.
+- Dentro do jogo tambem da para desligar: Configuracoes > Turma do BLOX > Desativar.
+
+Versao do jogo testada: Among Us 2026.9.29 (PC). Celular ainda nao e suportado.

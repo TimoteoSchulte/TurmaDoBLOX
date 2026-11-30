@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Testes da lógica pura (sem jogo): registro de funções e sorteio. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\TurmaDoBlox\src\Roles\*.cs" Link="Roles\%(Filename)%(Extension)" />
+    <Compile Include="..\TurmaDoBlox\src\Core\FootprintTrail.cs" Link="Core\FootprintTrail.cs" />
+    <Compile Include="..\TurmaDoBlox\src\Core\Forensics.cs" Link="Core\Forensics.cs" />
+    <Compile Include="..\TurmaDoBlox\src\Core\VineLogic.cs" Link="Core\VineLogic.cs" />
+    <Compile Include="..\TurmaDoBlox\src\Core\GraffitiLogic.cs" Link="Core\GraffitiLogic.cs" />
+    <Compile Include="..\TurmaDoBlox\src\Core\GridPath.cs" Link="Core\GridPath.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+</Project>

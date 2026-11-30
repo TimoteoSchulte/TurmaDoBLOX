@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Turma do BLOX — mod para Among Us (BepInEx 6 IL2CPP + Reactor).
+    Jogo-alvo: PC Game Pass 2026.9.29. Ver docs/AMBIENTE.md.
+    O build fica em ../build. Copiar para o jogo só com: dotnet build -p:InstallToGame=true
+  -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AssemblyName>TurmaDoBlox</AssemblyName>
+    <RootNamespace>TurmaDoBlox</RootNamespace>
+    <Version>0.1.0</Version>
+    <AmongUsPath Condition="'$(AmongUsPath)' == ''">C:\XboxGames\Among Us\Content</AmongUsPath>
+    <InstallToGame Condition="'$(InstallToGame)' == ''">false</InstallToGame>
+    <!-- Plataforma=Android compila contra o Among Us de celular (para o Starlight). Padrão: PC. -->
+    <Plataforma Condition="'$(Plataforma)' == ''">PC</Plataforma>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Plataforma)' == 'Android'">
+    <DefineConstants>$(DefineConstants);ANDROID</DefineConstants>
+    <OutputPath>bin\Android\</OutputPath>
+    <IntermediateOutputPath>obj\Android\</IntermediateOutputPath>
+    <InstallToGame>false</InstallToGame>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" Private="false" ExcludeAssets="runtime;native" />
+    <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" Condition="'$(Plataforma)' != 'Android'" />
+    <PackageReference Include="AmongUs.GameLibs.Android" Version="2026.9.29" PrivateAssets="all" Condition="'$(Plataforma)' == 'Android'" />
+    <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1" PrivateAssets="all" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="obj\**;bin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Reactor 2.5.1 (GitHub), cópia local em ../lib. -->
+    <Reference Include="Reactor">
+      <HintPath>..\lib\Reactor.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ícones das funções (gerados por tools/gerar_icones.py). Nome do recurso: TurmaDoBlox.Assets.Icons.<Função>.png -->
+    <EmbeddedResource Include="Assets\Icons\*.png" LogicalName="TurmaDoBlox.Assets.Icons.%(Filename).png" />
+    <!-- Botões de habilidade (tools/gerar_botoes.py). -->
+    <EmbeddedResource Include="Assets\Buttons\*.png" LogicalName="TurmaDoBlox.Assets.Buttons.%(Filename).png" />
+  </ItemGroup>
+
+  <Target Name="CopyToBuildFolder" AfterTargets="Build" Condition="'$(Plataforma)' != 'Android'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="..\build" />
+  </Target>
+
+  <Target Name="CopyToGame" AfterTargets="Build" Condition="'$(InstallToGame)' == 'true'">
+    <Copy SourceFiles="$(TargetPath);..\lib\Reactor.dll" DestinationFolder="$(AmongUsPath)\BepInEx\plugins" />
+  </Target>
+</Project>
