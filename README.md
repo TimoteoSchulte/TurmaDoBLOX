@@ -46,3 +46,7 @@ dotnet test TurmaDoBlox.Tests                                                # u
 ## AI usage
 
 Most of the code was written with an AI coding assistant (Claude), directed by the creator. The creator designed the roles, the rules and how each ability works, tested in game on PC, and asked for fixes. The icons and button art are simple shapes drawn by Python scripts, not AI image generation.
+
+## License
+
+Copyright (C) 2026 T. Schulte. Licensed under the [GNU General Public License v3.0](LICENSE). `lib/Reactor.dll` belongs to its own authors and keeps its own license.
